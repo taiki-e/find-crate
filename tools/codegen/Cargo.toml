@@ -1,6 +1,6 @@
 [package]
 name = "find-crate-internal-codegen"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 taiki-e-test-helper = { version = "0.2", features = ["codegen"] }
