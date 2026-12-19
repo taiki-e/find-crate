@@ -4,18 +4,16 @@
 // It is not intended for manual editing.
 
 #![cfg_attr(rustfmt, rustfmt::skip)]
-test_helper::assert_value!(
+#[allow(unused_imports)]
+use test_helper::{
+    assert_value, marker::{NotRefUnwindSafe, NotSend, NotSync, NotUnpin, NotUnwindSafe},
+};
+assert_value!(
     crate ::error::TomlError : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::error::Error : Send & Sync & Unpin & ! UnwindSafe & ! RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::Dependencies : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Package : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Manifest : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
+assert_value!(crate ::Dependencies : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::Package : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::Manifest : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
